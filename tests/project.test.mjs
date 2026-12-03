@@ -64,5 +64,42 @@ test('mode selection is wired to real UI clicks and focus view is minimal', () =
 
 test('service worker cache version is bumped for the fixed app shell', async () => {
   const sw = await readFile(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /pomodoro-shell-v3/);
+  assert.match(sw, /pomodoro-shell-v4/);
+});
+
+
+test('theme is limited to Light and Dark with Light as the default', () => {
+  const source = appSource();
+  assert.match(source, /theme: 'light'/);
+  assert.match(source, /source\.theme === 'dark' \? 'dark' : 'light'/);
+  assert.match(source, /updateSettings\(\{theme:settings\.theme==='light'\?'dark':'light'\}\)/);
+  assert.match(html, /--bg:#000; --surface:#050505/);
+  assert.doesNotMatch(source, /<option value="system"/);
+});
+
+test('ten offline sound presets and separate focus/break selections exist', () => {
+  const source = appSource();
+  assert.match(source, /const SOUND_PRESETS = \[/);
+  assert.match(source, /const SOUND_IDS = SOUND_PRESETS\.map/);
+  assert.match(source, /focusStartSound: 'rising-chime'/);
+  assert.match(source, /breakStartSound: 'gentle-chime'/);
+  assert.match(source, /id="focus-start-sound" data-setting="focusStartSound"/);
+  assert.match(source, /id="break-start-sound" data-setting="breakStartSound"/);
+  assert.match(source, /data-action="preview-focus-sound"/);
+  assert.match(source, /data-action="preview-break-sound"/);
+  assert.match(source, /function playSessionStartSound\(mode\)/);
+  assert.match(source, /if\(isNewSession\)playSessionStartSound\(timer\.mode\)/);
+});
+
+test('screen wake lock can be enabled independently from a running timer', () => {
+  const source = appSource();
+  assert.match(source, /keepScreenOn: false/);
+  assert.match(source, /function needsWakeLock\(\) \{ return timer\.status==='running' \|\| settings\.keepScreenOn; \}/);
+  assert.match(source, /navigator\.wakeLock\.request\('screen'\)/);
+  assert.match(source, /toggleField\('keepScreenOn'/);
+});
+
+test('Google Roboto typography is loaded with local font fallbacks', () => {
+  assert.match(html, /fonts\.googleapis\.com\/css2\?family=Roboto/);
+  assert.match(html, /--font:"Google Sans",Roboto,"Noto Sans",Arial,sans-serif/);
 });

@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#f7f7f5" />
   <meta name="description" content="Pomodoro — đồng hồ tập trung tối giản, nhẹ và hoạt động ngoại tuyến." />
   <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <title>Pomodoro — Focus better. Do more.</title>
@@ -16,13 +20,13 @@
       --muted:#858581; --border:#e9e9e5; --accent:#e87945; --accent-strong:#d96835;
       --accent-soft:rgba(232,121,69,.12); --blue:#5b9cce; --purple:#9877c9;
       --green:#31966b; --danger:#c85a50; --shadow:0 20px 60px rgba(20,20,18,.055);
-      --radius:22px; --font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --radius:22px; --font:"Google Sans",Roboto,"Noto Sans",Arial,sans-serif;
     }
     :root[data-theme="dark"] {
-      color-scheme:dark; --bg:#090909; --surface:#171717; --surface-soft:#202020; --text:#f3f3f1;
-      --muted:#a0a09b; --border:#2a2a28; --accent:#f28c55; --accent-strong:#ff9b64;
+      color-scheme:dark; --bg:#000; --surface:#050505; --surface-soft:#101010; --text:#f5f5f5;
+      --muted:#a3a3a3; --border:#242424; --accent:#f28c55; --accent-strong:#ff9b64;
       --accent-soft:rgba(242,140,85,.13); --blue:#76b7e8; --purple:#b69ae0;
-      --green:#55bd8e; --danger:#ee8177; --shadow:0 20px 60px rgba(0,0,0,.24);
+      --green:#55bd8e; --danger:#ee8177; --shadow:0 20px 60px rgba(0,0,0,0);
     }
     *{box-sizing:border-box} html{min-width:320px;min-height:100%;background:var(--bg)}
     body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
@@ -48,7 +52,7 @@
     .ring-track,.ring-progress{fill:none;stroke-width:5}.ring-track{stroke:var(--surface-soft)}
     .ring-progress{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .35s linear,stroke .2s ease}
     .timer-readout{position:absolute;display:flex;flex-direction:column;align-items:center;gap:7px}
-    .timer-digits{font-size:clamp(64px,8vw,91px);line-height:1;font-weight:550;letter-spacing:-.075em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+    .timer-digits{font-size:clamp(64px,8vw,91px);line-height:1;font-weight:600;letter-spacing:-.065em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
     .timer-label{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.19em}
     .session-progress{display:flex;flex-direction:column;align-items:center;gap:11px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.14em}
     .session-dots{display:flex;gap:7px}.session-dots span{width:6px;height:6px;background:var(--border);border-radius:50%}.session-dots span.filled{background:var(--accent)}
@@ -82,7 +86,10 @@
     .settings-content{padding:5px 28px 30px}.settings-group{padding:20px 0;border-bottom:1px solid var(--border)}
     .settings-group h3{margin:0 0 13px;font-size:12px;font-weight:750}.setting-row{min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px}
     .setting-row input[type=number]{width:76px;height:34px;padding:0 9px;text-align:right;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text)}
-    .setting-row select{max-width:150px;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font-size:11px}
+    .setting-row select{max-width:190px;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font-size:11px}
+    .sound-choice{display:flex;align-items:center;gap:7px;min-width:0}.sound-choice select{min-width:0;width:clamp(130px,38vw,190px)}.sound-setting-row{align-items:center}
+    .preview-sound{height:34px;padding:0 11px;border:1px solid var(--border);border-radius:9px;background:var(--surface-soft);color:var(--text);font-size:12px;font-weight:600;cursor:pointer}.preview-sound:hover{border-color:var(--accent);color:var(--accent)}
+    .setting-hint{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.5}.setting-row:has(+.setting-hint){margin-bottom:0}
     .switch{appearance:none;width:37px;height:21px;position:relative;border:0;border-radius:999px;background:var(--border);cursor:pointer;transition:background .2s ease}
     .switch:after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:white;transition:transform .2s ease;box-shadow:0 1px 3px rgba(0,0,0,.2)}
     .switch:checked{background:var(--accent)}.switch:checked:after{transform:translateX(16px)}
@@ -126,6 +133,7 @@
       .focus-only .timer-controls{gap:10px}.focus-only .primary-button{min-width:154px;height:54px;padding-inline:18px}
       .focus-only .control-button{width:48px;height:48px}
     }
+    @media(max-width:560px){.sound-setting-row{align-items:stretch;flex-direction:column;gap:8px}.sound-setting-row .sound-choice{width:100%}.sound-setting-row .sound-choice select{flex:1;width:auto;max-width:none}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -175,7 +183,7 @@
       </aside>
     </section>
 
-    <footer class="app-footer" id="app-footer"><span>Pomodoro · v1.2.0</span><span>Focus better. Do more.</span></footer>
+    <footer class="app-footer" id="app-footer"><span>Pomodoro · v1.3.0</span><span>Focus better. Do more.</span></footer>
   </main>
 
   <div id="settings-root"></div>
@@ -186,38 +194,52 @@
   <script id="pomodoro-app">
   (() => {
     'use strict';
-    const VERSION = '1.2.0';
+    const VERSION = '1.3.0';
     const KEYS = { settings: 'pomodoro-settings-v1', timer: 'pomodoro-timer-v1', sessions: 'pomodoro-sessions-v1' };
     const DEFAULT_SETTINGS = Object.freeze({
       focusDuration: 25, shortBreakDuration: 5, longBreakDuration: 15, longBreakInterval: 4,
-      autoStartFocus: false, autoStartBreak: false, theme: 'system', language: 'vi',
-      soundEnabled: true, notificationEnabled: false, confirmReset: true, confirmSkip: true
+      autoStartFocus: false, autoStartBreak: false, theme: 'light', language: 'vi',
+      soundEnabled: true, focusStartSound: 'rising-chime', breakStartSound: 'gentle-chime', keepScreenOn: false,
+      notificationEnabled: false, confirmReset: true, confirmSkip: true
     });
     const MODES = ['focus', 'shortBreak', 'longBreak'];
+    const SOUND_PRESETS = [
+      {id:'gentle-chime',label:'soundName1',notes:[[659.25,0,.34,'sine'],[783.99,.18,.42,'sine']]},
+      {id:'digital-ping',label:'soundName2',notes:[[880,0,.13,'square'],[1174.66,.18,.18,'square']]},
+      {id:'double-bell',label:'soundName3',notes:[[587.33,0,.3,'triangle'],[880,.24,.38,'triangle']]},
+      {id:'marimba',label:'soundName4',notes:[[523.25,0,.16,'triangle'],[659.25,.17,.16,'triangle'],[783.99,.34,.24,'triangle']]},
+      {id:'rising-chime',label:'soundName5',notes:[[523.25,0,.22,'sine'],[659.25,.15,.22,'sine'],[783.99,.3,.3,'sine']]},
+      {id:'falling-chime',label:'soundName6',notes:[[783.99,0,.22,'sine'],[659.25,.15,.22,'sine'],[523.25,.3,.3,'sine']]},
+      {id:'water-drop',label:'soundName7',notes:[[1046.5,0,.12,'sine'],[783.99,.13,.23,'sine']]},
+      {id:'crystal',label:'soundName8',notes:[[987.77,0,.2,'triangle'],[1318.51,.16,.25,'sine'],[1567.98,.32,.36,'sine']]},
+      {id:'soft-pulse',label:'soundName9',notes:[[660,0,.12,'sine'],[660,.25,.12,'sine'],[660,.5,.2,'sine']]},
+      {id:'calm-chord',label:'soundName10',notes:[[523.25,0,.5,'sine'],[659.25,.015,.48,'sine'],[783.99,.03,.46,'sine']]}
+    ];
+    const SOUND_IDS = SOUND_PRESETS.map((item)=>item.id);
     const I18N = {
       vi: {
         focus:'Tập trung',shortBreak:'Nghỉ ngắn',longBreak:'Nghỉ dài',start:'Bắt đầu',pause:'Tạm dừng',resume:'Tiếp tục',reset:'Đặt lại',skip:'Bỏ qua',
         session:'PHIÊN',completedToday:'Phiên hoàn thành hôm nay',focusToday:'Tập trung hôm nay',settings:'Cài đặt',timer:'Đồng hồ',behavior:'Hành vi',appearance:'Giao diện',
-        sound:'Âm thanh & thông báo',data:'Dữ liệu',about:'Thông tin',focusDuration:'Thời gian tập trung',shortDuration:'Nghỉ ngắn',longDuration:'Nghỉ dài',
+        sound:'Âm thanh & màn hình',data:'Dữ liệu',about:'Thông tin',focusDuration:'Thời gian tập trung',shortDuration:'Nghỉ ngắn',longDuration:'Nghỉ dài',
         interval:'Số phiên trước khi nghỉ dài',autoStartFocus:'Tự động bắt đầu phiên tập trung',autoStartBreak:'Tự động bắt đầu phiên nghỉ',theme:'Chủ đề',language:'Ngôn ngữ',
-        light:'Sáng',dark:'Tối',system:'Theo hệ thống',vietnamese:'Tiếng Việt',english:'English',soundEnabled:'Âm báo khi kết thúc phiên',notifications:'Thông báo trình duyệt',
+        light:'Sáng',dark:'Tối',vietnamese:'Tiếng Việt',english:'English',soundEnabled:'Bật âm báo khi bắt đầu phiên',focusStartSound:'Âm báo bắt đầu phiên tập trung',breakStartSound:'Âm báo bắt đầu phiên nghỉ',preview:'Nghe thử',keepScreenOn:'Giữ màn hình luôn bật',keepScreenOnHint:'Giữ màn hình sáng khi ứng dụng đang mở, kể cả khi đồng hồ tạm dừng hoặc chưa chạy.',wakeLockUnsupported:'Trình duyệt hoặc ngữ cảnh hiện tại không hỗ trợ giữ màn hình luôn bật. Hãy thử Chrome/Edge qua localhost hoặc HTTPS.',wakeLockFailed:'Không thể giữ màn hình luôn bật. Hãy kiểm tra quyền và chế độ tiết kiệm pin của trình duyệt.',notifications:'Thông báo trình duyệt',
         export:'Xuất dữ liệu',import:'Nhập dữ liệu',clearHistory:'Xóa lịch sử',resetSettings:'Khôi phục cài đặt mặc định',fullscreen:'Toàn màn hình',exitFullscreen:'Thoát toàn màn hình',
         recentSessions:'Phiên gần đây',noSessions:'Chưa có phiên nào được ghi nhận.',completed:'Hoàn thành',skipped:'Đã bỏ qua',cancelled:'Đã hủy',focusLabel:'TẬP TRUNG',breakLabel:'THỜI GIAN NGHỈ',ready:'SẴN SÀNG',
         minutes:'phút',saved:'Đã lưu',confirmReset:'Bạn muốn đặt lại phiên hiện tại?',confirmSkip:'Bạn muốn bỏ qua phiên hiện tại?',clearConfirm:'Xóa toàn bộ lịch sử phiên?',
         restoreConfirm:'Nhập bản sao lưu sẽ thay thế dữ liệu hiện tại. Tiếp tục?',backupSuccess:'Đã nhập dữ liệu sao lưu.',error:'Đã xảy ra lỗi. Vui lòng thử lại.',
-        soundOn:'Âm thanh bật',soundOff:'Âm thanh tắt',localOnly:'Dữ liệu lưu trên thiết bị',resetAllConfirm:'Khôi phục toàn bộ cài đặt và đồng hồ mặc định?'
+        soundOn:'Âm thanh bật',soundOff:'Âm thanh tắt',localOnly:'Dữ liệu lưu trên thiết bị',resetAllConfirm:'Khôi phục toàn bộ cài đặt và đồng hồ mặc định?',soundName1:'Chuông êm',soundName2:'Ping điện tử',soundName3:'Chuông đôi',soundName4:'Marimba',soundName5:'Giai điệu đi lên',soundName6:'Giai điệu đi xuống',soundName7:'Giọt nước',soundName8:'Pha lê',soundName9:'Nhịp báo hiệu',soundName10:'Hợp âm dịu',soundEnabledHint:'Phát âm báo phù hợp khi một phiên mới bắt đầu. Tiếp tục phiên đang tạm dừng sẽ không phát lại.',
       },
       en: {
         focus:'Focus',shortBreak:'Short Break',longBreak:'Long Break',start:'Start',pause:'Pause',resume:'Resume',reset:'Reset',skip:'Skip',
         session:'SESSION',completedToday:'Sessions completed today',focusToday:'Focus time today',settings:'Settings',timer:'Timer',behavior:'Behavior',appearance:'Appearance',
-        sound:'Sound & notifications',data:'Data',about:'About',focusDuration:'Focus duration',shortDuration:'Short break',longDuration:'Long break',
+        sound:'Sound & display',data:'Data',about:'About',focusDuration:'Focus duration',shortDuration:'Short break',longDuration:'Long break',
         interval:'Sessions before long break',autoStartFocus:'Auto-start focus session',autoStartBreak:'Auto-start break',theme:'Theme',language:'Language',
-        light:'Light',dark:'Dark',system:'System',vietnamese:'Tiếng Việt',english:'English',soundEnabled:'Session completion sound',notifications:'Browser notifications',
+        light:'Light',dark:'Dark',vietnamese:'Tiếng Việt',english:'English',soundEnabled:'Enable session-start sound',focusStartSound:'Focus session start sound',breakStartSound:'Break session start sound',preview:'Preview',keepScreenOn:'Keep screen awake',keepScreenOnHint:'Keep the display awake while the app is open, including while the timer is paused or idle.',wakeLockUnsupported:'This browser or page context does not support keeping the screen awake. Try Chrome/Edge over localhost or HTTPS.',wakeLockFailed:'Could not keep the screen awake. Check browser permissions and battery saver settings.',notifications:'Browser notifications',
         export:'Export data',import:'Import data',clearHistory:'Clear history',resetSettings:'Restore default settings',fullscreen:'Fullscreen',exitFullscreen:'Exit fullscreen',
         recentSessions:'Recent sessions',noSessions:'No sessions recorded yet.',completed:'Completed',skipped:'Skipped',cancelled:'Cancelled',focusLabel:'FOCUS',breakLabel:'BREAK',ready:'READY',
         minutes:'min',saved:'Saved',confirmReset:'Reset the current session?',confirmSkip:'Skip the current session?',clearConfirm:'Delete all session history?',
         restoreConfirm:'Importing a backup will replace current data. Continue?',backupSuccess:'Backup restored.',error:'Something went wrong. Please try again.',
-        soundOn:'Sound enabled',soundOff:'Sound muted',localOnly:'Local data only',resetAllConfirm:'Restore all default settings and timer?'
+        soundOn:'Sound enabled',soundOff:'Sound muted',localOnly:'Local data only',resetAllConfirm:'Restore all default settings and timer?',soundName1:'Gentle chime',soundName2:'Digital ping',soundName3:'Double bell',soundName4:'Marimba',soundName5:'Rising notes',soundName6:'Falling notes',soundName7:'Water drop',soundName8:'Crystal',soundName9:'Soft pulse',soundName10:'Calm chord',soundEnabledHint:'Play the selected sound when a new session starts. Resuming a paused session stays silent.',
       }
     };
     const $ = (selector, root = document) => root.querySelector(selector);
@@ -251,9 +273,12 @@
         longBreakDuration:clamp(source.longBreakDuration ?? DEFAULT_SETTINGS.longBreakDuration,1,120),
         longBreakInterval:clamp(source.longBreakInterval ?? DEFAULT_SETTINGS.longBreakInterval,2,12),
         autoStartFocus:source.autoStartFocus === true, autoStartBreak:source.autoStartBreak === true,
-        theme:['light','dark','system'].includes(source.theme) ? source.theme : DEFAULT_SETTINGS.theme,
+        theme:source.theme === 'dark' ? 'dark' : 'light',
         language:['vi','en'].includes(source.language) ? source.language : DEFAULT_SETTINGS.language,
-        soundEnabled:source.soundEnabled !== false, notificationEnabled:source.notificationEnabled === true,
+        soundEnabled:source.soundEnabled !== false,
+        focusStartSound:SOUND_IDS.includes(source.focusStartSound) ? source.focusStartSound : DEFAULT_SETTINGS.focusStartSound,
+        breakStartSound:SOUND_IDS.includes(source.breakStartSound) ? source.breakStartSound : DEFAULT_SETTINGS.breakStartSound,
+        keepScreenOn:source.keepScreenOn === true, notificationEnabled:source.notificationEnabled === true,
         confirmReset:source.confirmReset !== false, confirmSkip:source.confirmSkip !== false
       };
     };
@@ -330,16 +355,17 @@
       return left.getFullYear()===right.getFullYear() && left.getMonth()===right.getMonth() && left.getDate()===right.getDate();
     }
     function applyTheme() {
-      const dark = settings.theme === 'dark' || (settings.theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const dark = settings.theme === 'dark';
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       const meta = $('meta[name="theme-color"]');
-      if (meta) meta.content = dark ? '#090909' : '#f7f7f5';
+      if (meta) meta.content = dark ? '#000000' : '#f7f7f5';
       const button = $('#theme-button');
       if (button) {
-        button.innerHTML = settings.theme === 'system'
-          ? '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
-          : dark ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
-            : '<svg viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>';
+        button.innerHTML = dark
+          ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+          : '<svg viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>';
+        button.title = dark ? t('light') : t('dark');
+        button.setAttribute('aria-label',button.title);
       }
     }
     function renderSettings() {
@@ -352,8 +378,8 @@
         <div class="settings-content">
           <section class="settings-group"><h3>${t('timer')}</h3>${numberField('focusDuration',t('focusDuration'),1,180)}${numberField('shortBreakDuration',t('shortDuration'),1,60)}${numberField('longBreakDuration',t('longDuration'),1,120)}${numberField('longBreakInterval',t('interval'),2,12)}</section>
           <section class="settings-group"><h3>${t('behavior')}</h3>${toggleField('autoStartFocus',t('autoStartFocus'))}${toggleField('autoStartBreak',t('autoStartBreak'))}</section>
-          <section class="settings-group"><h3>${t('appearance')}</h3><label class="setting-row"><span>${t('theme')}</span><select data-setting="theme"><option value="light" ${settings.theme==='light'?'selected':''}>${t('light')}</option><option value="dark" ${settings.theme==='dark'?'selected':''}>${t('dark')}</option><option value="system" ${settings.theme==='system'?'selected':''}>${t('system')}</option></select></label><label class="setting-row"><span>${t('language')}</span><select data-setting="language"><option value="vi" ${settings.language==='vi'?'selected':''}>${t('vietnamese')}</option><option value="en" ${settings.language==='en'?'selected':''}>${t('english')}</option></select></label></section>
-          <section class="settings-group"><h3>${t('sound')}</h3>${toggleField('soundEnabled',t('soundEnabled'))}${toggleField('notificationEnabled',t('notifications'))}</section>
+          <section class="settings-group"><h3>${t('appearance')}</h3><label class="setting-row"><span>${t('theme')}</span><select data-setting="theme"><option value="light" ${settings.theme==='light'?'selected':''}>${t('light')}</option><option value="dark" ${settings.theme==='dark'?'selected':''}>${t('dark')}</option></select></label><label class="setting-row"><span>${t('language')}</span><select data-setting="language"><option value="vi" ${settings.language==='vi'?'selected':''}>${t('vietnamese')}</option><option value="en" ${settings.language==='en'?'selected':''}>${t('english')}</option></select></label></section>
+          <section class="settings-group"><h3>${t('sound')}</h3>${toggleField('soundEnabled',t('soundEnabled'))}<p class="setting-hint">${t('soundEnabledHint')}</p><div class="setting-row sound-setting-row"><span>${t('focusStartSound')}</span><div class="sound-choice"><select id="focus-start-sound" data-setting="focusStartSound">${SOUND_PRESETS.map((item)=>`<option value="${item.id}" ${settings.focusStartSound===item.id?'selected':''}>${t(item.label)}</option>`).join('')}</select><button class="preview-sound" type="button" data-action="preview-focus-sound">${t('preview')}</button></div></div><div class="setting-row sound-setting-row"><span>${t('breakStartSound')}</span><div class="sound-choice"><select id="break-start-sound" data-setting="breakStartSound">${SOUND_PRESETS.map((item)=>`<option value="${item.id}" ${settings.breakStartSound===item.id?'selected':''}>${t(item.label)}</option>`).join('')}</select><button class="preview-sound" type="button" data-action="preview-break-sound">${t('preview')}</button></div></div>${toggleField('keepScreenOn',t('keepScreenOn'))}<p class="setting-hint">${t('keepScreenOnHint')}</p>${toggleField('notificationEnabled',t('notifications'))}</section>
           <section class="settings-group"><h3>${t('data')}</h3><div class="action-list"><button class="setting-action" type="button" data-action="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>${t('export')}</button><button class="setting-action" type="button" data-action="import"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 17v3h16v-3"/></svg>${t('import')}</button><button class="setting-action danger" type="button" data-action="clear"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>${t('clearHistory')}</button><button class="setting-action" type="button" data-action="defaults"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg>${t('resetSettings')}</button></div></section>
           <footer class="about-footer"><span>Pomodoro · v${VERSION}</span><span>${t('localOnly')}</span></footer>
         </div></section></div>`;
@@ -417,7 +443,7 @@
       $('#privacy-label').textContent = `${settings.soundEnabled?t('soundOn'):t('soundOff')} · ${t('localOnly')}`;
       $$('[data-i18n]').forEach((element)=>{ const key=element.dataset.i18n; if (I18N[settings.language][key]) element.textContent=t(key); });
       const themeButton = $('#theme-button');
-      themeButton.title=t('theme'); themeButton.setAttribute('aria-label',t('theme'));
+      themeButton.title=settings.theme==='dark'?t('light'):t('dark'); themeButton.setAttribute('aria-label',themeButton.title);
       $('#focus-button').innerHTML = timerFocusMode ? '<svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span>'+t('exitFullscreen')+'</span>' : '<svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span>'+t('fullscreen')+'</span>';
       renderHistory(todays);
       applyTheme();
@@ -433,6 +459,8 @@
       }
       saveState(); render();
       if (settings.notificationEnabled && !previous.notificationEnabled) void enableNotifications();
+      if (settings.keepScreenOn && !previous.keepScreenOn) void requestWakeLock().then((ok)=>{if(!ok){settings={...settings,keepScreenOn:false};saveState();render();renderSettings();showToast((!('wakeLock' in navigator)||!window.isSecureContext)?t('wakeLockUnsupported'):t('wakeLockFailed'));}});
+      else if (!settings.keepScreenOn && previous.keepScreenOn) releaseWakeLock();
     }
     function start() {
       if (timer.status==='running') { pause(); return; }
@@ -443,8 +471,9 @@
         return;
       }
       if (remaining<=0) { timer={...timer,status:'idle',remainingMs:durationFor(timer.mode),endTime:null,startedAt:null,sessionId:null,plannedDurationMs:durationFor(timer.mode)}; remaining=timer.remainingMs; }
+      const isNewSession=!timer.sessionId;
       timer={...timer,status:'running',remainingMs:remaining,endTime:Date.now()+remaining,startedAt:timer.startedAt||Date.now(),sessionId:timer.sessionId||newId()};
-      completionGuard=''; saveState(); render(); requestWakeLock();
+      completionGuard=''; saveState(); render(); if(isNewSession)playSessionStartSound(timer.mode); void requestWakeLock();
     }
     function pause() {
       if (timer.status!=='running') return;
@@ -496,7 +525,6 @@
       const duration=durationFor(nextMode);
       timer={...timer,mode:nextMode,status:'idle',remainingMs:duration,plannedDurationMs:duration,endTime:null,startedAt:null,sessionId:null,completedFocusCount:count};
       showToast(`${t(completedMode)} · ${t('completed')}`);
-      if (settings.soundEnabled) void playSound();
       if (settings.notificationEnabled) notifyCompletion('Pomodoro',`${t(completedMode)} — ${t('completed')}`);
       const autoStart=nextMode==='focus' ? settings.autoStartFocus : settings.autoStartBreak;
       if (autoStart) start();
@@ -517,23 +545,29 @@
       $('#ring-progress').setAttribute('stroke-dashoffset',String(circumference*(1-progress)));
     }
     function changeTheme() {
-      const order=['system','light','dark'];
-      updateSettings({theme:order[(order.indexOf(settings.theme)+1)%order.length]});
+      updateSettings({theme:settings.theme==='light'?'dark':'light'});
     }
-    async function playSound() {
+    async function playSound(presetId) {
       try {
         const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-        if (!AudioContextClass) return;
+        if (!AudioContextClass) { showToast(settings.language==='vi'?'Trình duyệt không hỗ trợ phát âm thanh.':'Audio playback is not supported by this browser.'); return false; }
         soundContext ||= new AudioContextClass();
         if (soundContext.state==='suspended') await soundContext.resume();
+        const preset=SOUND_PRESETS.find((item)=>item.id===presetId)||SOUND_PRESETS[0];
         const now=soundContext.currentTime;
-        [660,880].forEach((frequency,index)=>{
-          const oscillator=soundContext.createOscillator(), gain=soundContext.createGain(), at=now+index*.16;
-          oscillator.type='sine'; oscillator.frequency.value=frequency;
-          gain.gain.setValueAtTime(.0001,at); gain.gain.exponentialRampToValueAtTime(.12,at+.025); gain.gain.exponentialRampToValueAtTime(.0001,at+.22);
-          oscillator.connect(gain); gain.connect(soundContext.destination); oscillator.start(at); oscillator.stop(at+.24);
+        preset.notes.forEach(([frequency,offset,duration,wave])=>{
+          const oscillator=soundContext.createOscillator(), gain=soundContext.createGain(), at=now+offset;
+          oscillator.type=wave; oscillator.frequency.setValueAtTime(frequency,at);
+          gain.gain.setValueAtTime(.0001,at); gain.gain.exponentialRampToValueAtTime(.105,at+.018); gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
+          oscillator.connect(gain); gain.connect(soundContext.destination); oscillator.start(at); oscillator.stop(at+duration+.025);
         });
-      } catch { /* Sound is optional; it must not interrupt the timer. */ }
+        return true;
+      } catch { /* Audio is optional and must never interrupt timer state. */ return false; }
+    }
+    function playSessionStartSound(mode) {
+      if (!settings.soundEnabled) return;
+      const selected=mode==='focus'?settings.focusStartSound:settings.breakStartSound;
+      void playSound(selected);
     }
     async function enableNotifications() {
       if (!('Notification' in window) || !window.isSecureContext) { settings={...settings,notificationEnabled:false}; safeWrite(KEYS.settings,settings); renderSettings(); render(); showToast('Thông báo cần trình duyệt hỗ trợ và ngữ cảnh bảo mật HTTPS/localhost.'); return; }
@@ -562,7 +596,7 @@
         const restoredSessions=parsed.sessions.map(normalizeSession);
         if (restoredSessions.some((item)=>item===null)) throw new Error('invalid');
         settings=restoredSettings; timer=restoredTimer; sessions=restoredSessions.sort((a,b)=>b.startTime-a.startTime).slice(0,500);
-        completionGuard=''; saveState(); render(); renderSettings(); showToast(t('backupSuccess'));
+        completionGuard=''; saveState(); render(); renderSettings(); if(needsWakeLock())void requestWakeLock();else releaseWakeLock(); showToast(t('backupSuccess'));
       } catch { showToast('Tệp sao lưu không hợp lệ hoặc không tương thích.'); }
     }
     async function clearHistory() {
@@ -574,23 +608,25 @@
       settings={...DEFAULT_SETTINGS}; timer=makeDefaultTimer(settings); completionGuard='';
       saveState(); render(); renderSettings(); releaseWakeLock(); showToast(t('saved'));
     }
+    function needsWakeLock() { return timer.status==='running' || settings.keepScreenOn; }
     async function requestWakeLock() {
-      if (!('wakeLock' in navigator) || document.visibilityState!=='visible' || wakeRequestPending) return;
+      if (!needsWakeLock() || destroyed || document.visibilityState!=='visible' || wakeRequestPending || wakeSentinel) return true;
+      if (!('wakeLock' in navigator) || !window.isSecureContext) return false;
       wakeRequestPending=true;
+      let succeeded=false;
       try {
-        if (!wakeSentinel) {
-          const requested = await navigator.wakeLock.request('screen');
-          if (destroyed || timer.status !== 'running' || document.visibilityState !== 'visible') {
-            await requested.release().catch(()=>{});
-            return;
-          }
-          wakeSentinel=requested;
-          requested.addEventListener('release',()=>{ if (wakeSentinel === requested) wakeSentinel=null; });
-        }
-      } catch { /* Wake Lock is best-effort. */ }
+        const requested=await navigator.wakeLock.request('screen');
+        if (destroyed || !needsWakeLock() || document.visibilityState!=='visible') { await requested.release().catch(()=>{}); return false; }
+        wakeSentinel=requested; succeeded=true;
+        requested.addEventListener('release',()=>{
+          if(wakeSentinel===requested)wakeSentinel=null;
+          if(!destroyed && needsWakeLock() && document.visibilityState==='visible')window.setTimeout(()=>void requestWakeLock(),250);
+        });
+      } catch { succeeded=false; }
       finally { wakeRequestPending=false; }
+      return succeeded;
     }
-    function releaseWakeLock() { if (wakeSentinel) { const current=wakeSentinel; wakeSentinel=null; void current.release().catch(()=>{}); } }
+    function releaseWakeLock(force=false) { if (!force && needsWakeLock()) return; if (wakeSentinel) { const current=wakeSentinel; wakeSentinel=null; void current.release().catch(()=>{}); } }
     function applyFocusMode(enabled) {
       timerFocusMode=Boolean(enabled);
       $('#app').classList.toggle('focus-only',timerFocusMode);
@@ -633,6 +669,8 @@
       else if (action==='import') $('#import-file').click();
       else if (action==='clear') void clearHistory();
       else if (action==='defaults') restoreDefaults();
+      else if (action==='preview-focus-sound') void playSound(settings.focusStartSound);
+      else if (action==='preview-break-sound') void playSound(settings.breakStartSound);
     }
     function onKeyDown(event) {
       const target=event.target;
@@ -694,18 +732,18 @@
       $('#settings-root').addEventListener('change',handleSettingsInput);
       $('#import-file').addEventListener('change',(event)=>{const file=event.target.files&&event.target.files[0];if(file)void importBackup(file);event.target.value='';});
       window.addEventListener('keydown',onKeyDown);
-      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();if(timer.status==='running')void requestWakeLock();}});
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();if(needsWakeLock())void requestWakeLock();}else releaseWakeLock(true);});
       document.addEventListener('fullscreenchange',()=>{
         if (!document.fullscreenElement && timerFocusMode) applyFocusMode(false);
       });
-      if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(settings.theme==='system')applyTheme();});
-      window.addEventListener('pagehide',()=>{destroyed=true;releaseWakeLock();});
+      window.addEventListener('pagehide',()=>{destroyed=true;releaseWakeLock(true);});
     }
 
     loadInitialState();
     attachEvents();
     render();
     tick();
+    if(needsWakeLock())void requestWakeLock();
     void migrateLegacySessions();
     window.setInterval(tick,1000);
     if ('serviceWorker' in navigator && window.isSecureContext && !location.protocol.startsWith('file')) {
@@ -734,7 +772,9 @@
           check('long-break progress displays a completed cycle',$('#session-count').textContent.includes('4 / 4'));
           $('#mode-selector [data-mode=focus]').click();
           check('focus button click returns to focus mode',timer.mode==='focus' && timer.remainingMs===durationFor('focus'));
-          updateSettings({shortBreakDuration:7,language:'en',theme:'dark'}); check('settings update and normalize',settings.shortBreakDuration===7 && settings.language==='en' && document.documentElement.dataset.theme==='dark');
+          updateSettings({shortBreakDuration:7,language:'en',theme:'dark'}); check('settings update and normalize',settings.shortBreakDuration===7 && settings.language==='en' && settings.theme==='dark' && document.documentElement.dataset.theme==='dark');
+          const legacyTheme=normalizeSettings({theme:'system'}); check('legacy system theme migrates to light',legacyTheme.theme==='light');
+          check('ten offline sound presets exist',SOUND_PRESETS.length===10 && SOUND_IDS.includes(settings.focusStartSound) && SOUND_IDS.includes(settings.breakStartSound));
           check('language updates visible labels',$('#start-button').textContent.toLowerCase().includes('start'));
           timer={...timer,mode:'shortBreak',status:'running',remainingMs:0,endTime:Date.now()-10,startedAt:Date.now()-durationFor('shortBreak'),sessionId:'selftest-complete',plannedDurationMs:durationFor('shortBreak')};
           const before=sessions.length; completeCurrent(); check('expired timer creates completed session',sessions.length===before+1 && sessions[0].status==='completed');

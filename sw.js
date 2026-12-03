@@ -1,6 +1,6 @@
 /* Minimal offline cache. Navigation requests may fall back to the app shell;
    failed script/style/image requests must never receive HTML as a substitute. */
-const CACHE_NAME = 'pomodoro-shell-v3';
+const CACHE_NAME = 'pomodoro-shell-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.svg', './icons/icon-512.svg'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

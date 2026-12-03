@@ -25,4 +25,9 @@ const assets = ['favicon.svg', 'manifest.webmanifest', 'sw.js', 'icons/icon-192.
 for (const asset of assets) await access(path.join(root, asset));
 JSON.parse(await readFile(path.join(root, 'manifest.webmanifest'), 'utf8'));
 new vm.Script(await readFile(path.join(root, 'sw.js'), 'utf8'), { filename: 'sw.js' });
-console.log(`Source check passed: embedded JavaScript parses, ${requiredIds.length} required UI elements exist, local assets and manifest are valid.`);
+const appSource = appScriptMatches[0][1];
+if (!appSource.includes('const SOUND_PRESETS = [') || !appSource.includes('function playSessionStartSound(mode)')) throw new Error('Session-start sound selection is missing.');
+if (!appSource.includes('keepScreenOn: false') || !appSource.includes("navigator.wakeLock.request('screen')")) throw new Error('Screen Wake Lock support is missing.');
+if (/option value=\"system\"/.test(html)) throw new Error('System theme option must be removed.');
+if (!appSource.includes('id=\"focus-start-sound\"') || !appSource.includes('id=\"break-start-sound\"')) throw new Error('The separate focus and break sound settings are missing.');
+console.log(`Source check passed: embedded JavaScript parses, ${requiredIds.length} required UI elements exist, sound presets and Wake Lock are present, local assets and manifest are valid.`);
