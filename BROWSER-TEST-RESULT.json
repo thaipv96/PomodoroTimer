@@ -1,0 +1,243 @@
+{
+  "passed": 26,
+  "total": 26,
+  "results": [
+    {
+      "test": "in-app browser selftest",
+      "passed": true,
+      "detail": "25/25"
+    },
+    {
+      "test": "click Short Break",
+      "passed": true,
+      "detail": "Nghỉ ngắn / 05:00"
+    },
+    {
+      "test": "click Long Break",
+      "passed": true,
+      "detail": "Nghỉ dài / 15:00"
+    },
+    {
+      "test": "click Focus mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Default typography is readable",
+      "passed": true,
+      "detail": "mode=14px, primary=15px"
+    },
+    {
+      "test": "Start button",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Pause button",
+      "passed": true,
+      "detail": "countdown 24:59"
+    },
+    {
+      "test": "Resume button",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Reset button",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Skip button moves focus to short break",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Skip from break returns to focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Switching mode while running cancels old session and stops timer",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Theme button",
+      "passed": true,
+      "detail": "theme toggle updates icon/state"
+    },
+    {
+      "test": "Settings button opens panel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Settings updates short break duration",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Language selector updates UI",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Keyboard shortcut 3 selects long break",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Keyboard shortcut 1 selects focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Minimal focus view content",
+      "passed": true,
+      "detail": "focus=True; mode hidden=True; name=True; controls=True; progress=True; exit hidden=True"
+    },
+    {
+      "test": "Escape exits focus view",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Export backup downloads JSON",
+      "passed": true,
+      "detail": "pomodoro-backup-2026-12-03.json"
+    },
+    {
+      "test": "Import backup restores validated settings",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Invalid backup is rejected without breaking the app",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Clear history action",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Restore defaults action",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "No uncaught JavaScript/console errors",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "js_errors": [],
+  "selftest": {
+    "passed": "25",
+    "total": "25",
+    "items": [
+      {
+        "name": "initial UI renders",
+        "passed": true
+      },
+      {
+        "name": "start starts timer",
+        "passed": true
+      },
+      {
+        "name": "pause preserves remaining time",
+        "passed": true
+      },
+      {
+        "name": "resume starts paused timer",
+        "passed": true
+      },
+      {
+        "name": "reset returns timer to idle",
+        "passed": true
+      },
+      {
+        "name": "short-break button click changes mode and duration",
+        "passed": true
+      },
+      {
+        "name": "long-break button click changes mode and duration",
+        "passed": true
+      },
+      {
+        "name": "manually selected long break does not falsely show 4/4",
+        "passed": true
+      },
+      {
+        "name": "long-break progress displays a completed cycle",
+        "passed": true
+      },
+      {
+        "name": "focus button click returns to focus mode",
+        "passed": true
+      },
+      {
+        "name": "settings update and normalize",
+        "passed": true
+      },
+      {
+        "name": "language updates visible labels",
+        "passed": true
+      },
+      {
+        "name": "expired timer creates completed session",
+        "passed": true
+      },
+      {
+        "name": "completed break returns to focus",
+        "passed": true
+      },
+      {
+        "name": "completed focus increments counter and selects long break",
+        "passed": true
+      },
+      {
+        "name": "skipped running focus is recorded but not counted as completed",
+        "passed": true
+      },
+      {
+        "name": "skipping a break returns to focus without changing cycle count",
+        "passed": true
+      },
+      {
+        "name": "switching mode records active session as cancelled",
+        "passed": true
+      },
+      {
+        "name": "auto-start focus starts after a completed break",
+        "passed": true
+      },
+      {
+        "name": "auto-start break starts after a completed focus cycle",
+        "passed": true
+      },
+      {
+        "name": "invalid running snapshot is recovered as paused",
+        "passed": true
+      },
+      {
+        "name": "backup payload shape is valid",
+        "passed": true
+      },
+      {
+        "name": "storage layer persists or safely falls back",
+        "passed": true
+      },
+      {
+        "name": "settings panel opens and renders fields",
+        "passed": true
+      },
+      {
+        "name": "HTML controls remain interactive",
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,88 +1,78 @@
-# Pomodoro
+# Pomodoro 1.2.0
 
-A minimal, responsive, offline-first Pomodoro timer built with React, TypeScript and Vite.
+Ứng dụng Pomodoro tối giản, ưu tiên chạy ổn định và không phụ thuộc thư viện ngoài.
 
-## Features
+## Mở ứng dụng
 
-- Focus, short break and long break cycles
-- Timestamp-based timer engine (not interval-based timekeeping)
-- Start, pause, resume, reset and skip
-- Automatic session progression (optional auto-start)
-- Light, dark and system themes
-- Vietnamese and English interface
-- Fullscreen focus mode
-- Keyboard shortcuts
-- Local session history and daily focus summary
-- JSON backup and restore
-- Browser notifications and completion sound
-- PWA manifest and service worker
-- No account, backend, analytics or third-party API
+**Cách nhanh nhất:** giải nén ZIP, mở thư mục `pomodoro`, sau đó nhấp đúp `index.html`. Trang này là HTML độc lập, có CSS và JavaScript nhúng sẵn; không cần cài Node.js, npm, React hay Vite.
 
-## Requirements
+Một số tính năng của trình duyệt bị giới hạn khi mở bằng `file://`:
+- Timer, giao diện, cài đặt, lịch sử, sao lưu và khôi phục chạy trực tiếp.
+- Service Worker/PWA và thông báo trình duyệt cần chạy qua HTTPS hoặc `localhost`.
+- Âm báo phụ thuộc quyền phát âm thanh của trình duyệt; thao tác bắt đầu timer sẽ tạo tương tác người dùng cần thiết.
 
-- Node.js 20+
-- npm 10+
+## Chạy bằng máy chủ cục bộ (tùy chọn)
 
-## Development
+Yêu cầu Node.js 20+; không cần tải dependency:
 
 ```bash
-npm install
 npm run dev
 ```
 
-## Quality checks
+Mở `http://localhost:4173`. Có thể chạy kiểm tra và tạo bản triển khai như sau:
 
 ```bash
-npm run typecheck
+npm ci
+npm run check
 npm test
 npm run build
-```
-
-## Production preview
-
-```bash
 npm run preview
 ```
 
-## Keyboard shortcuts
+Bản triển khai nằm trong `dist/`. `npm ci` không tải thư viện ngoài vì dự án không còn dependency runtime/build.
 
-| Key | Action |
+## Tính năng
+
+- Phiên tập trung, nghỉ ngắn và nghỉ dài; tự động chuyển phiên tùy chọn.
+- Đồng hồ dựa trên mốc thời gian tuyệt đối, không bị lệch theo số lần gọi `setInterval`.
+- Bắt đầu, tạm dừng, tiếp tục, đặt lại, bỏ qua và chuyển chế độ bằng nút hoặc phím tắt.
+- Chế độ tập trung toàn màn hình chỉ giữ đồng hồ, tên phiên, nút điều khiển và tiến trình chu kỳ; nhấn Esc để thoát.
+- Cỡ chữ giao diện mặc định được tăng lên để dễ đọc hơn; tiến trình hiển thị đúng cả khi nghỉ dài (ví dụ 4/4).
+- Chủ đề sáng/tối/theo hệ thống; giao diện tiếng Việt và tiếng Anh.
+- Thống kê trong ngày, lịch sử phiên; tự nhập lịch sử từ phiên bản React cũ khi chạy qua HTTPS/localhost và trình duyệt hỗ trợ liệt kê IndexedDB.
+- Xuất/nhập dữ liệu JSON; dữ liệu được kiểm tra và chuẩn hóa trước khi khôi phục.
+- Âm báo, thông báo, chế độ tập trung, phím tắt và hỗ trợ Wake Lock khi trình duyệt cho phép.
+- PWA/offline cache khi được lưu trữ qua HTTPS hoặc localhost.
+
+## Phím tắt
+
+| Phím | Chức năng |
 |---|---|
-| Space | Start / Pause |
-| R | Reset |
-| S | Skip |
-| F | Toggle browser fullscreen |
-| 1 | Focus |
-| 2 | Short break |
-| 3 | Long break |
-| T | Cycle theme |
-| Esc | Exit in-app focus view |
+| Space | Bắt đầu / Tạm dừng |
+| R | Đặt lại |
+| S | Bỏ qua phiên |
+| F | Bật / tắt chế độ tập trung |
+| 1 / 2 / 3 | Tập trung / Nghỉ ngắn / Nghỉ dài |
+| T | Đổi chủ đề |
+| Esc | Thoát cài đặt / chế độ tập trung |
 
-Shortcuts are ignored while typing in form controls.
+Phím tắt tự động bỏ qua khi con trỏ đang ở ô nhập liệu.
 
-## Local data and privacy
+## Kiểm tra trên trình duyệt
 
-Settings and the current timer snapshot are stored in `localStorage`. Session history and presets use IndexedDB. Data remains in the browser profile and is not uploaded to a server.
+Mở `index.html?selftest=1` để chạy bộ smoke test trong trình duyệt. Kết quả hiện ở cuối trang dưới dạng JSON và có số test đạt/tổng số test.
 
-Use **Settings → Data → Export** to create a JSON backup. Clearing browser data or uninstalling a browser app can remove local data.
+## Dữ liệu và quyền riêng tư
 
-## Deployment
+Cài đặt, trạng thái timer và lịch sử được lưu cục bộ bằng `localStorage`; không có tài khoản, backend, analytics hay API bên thứ ba. Một số trình duyệt giới hạn lưu trữ khi mở qua `file://`; ứng dụng có bộ nhớ tạm để vẫn chạy, nhưng để bảo đảm dữ liệu tồn tại sau khi đóng trình duyệt, hãy chạy `npm run dev` qua `localhost`. Xuất dữ liệu trong Cài đặt → Dữ liệu trước khi xóa dữ liệu trình duyệt.
 
-The repository includes GitHub Actions workflows for CI and GitHub Pages deployment.
+## Triển khai GitHub Pages
 
-1. Create a GitHub repository named `pomodoro`.
-2. Push this project to the `main` branch.
-3. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source.
-4. The deploy workflow publishes the `dist` directory after a successful build.
+Đẩy thư mục dự án lên nhánh `main`, bật GitHub Pages với nguồn **GitHub Actions** trong phần Settings → Pages. Workflow `deploy.yml` sẽ tạo `dist/` và triển khai.
 
-For a project-site URL, Vite uses a relative base (`./`) so assets work under a repository subpath.
+## Cấu trúc
 
-## Technical notes
-
-The timer calculates remaining time from an absolute `endTime` timestamp. Browser timers are used only to refresh the display. If the browser throttles or suspends a background tab, the app recalculates the remaining time when execution resumes.
-
-Browser support for notifications, Wake Lock and installable PWA behavior varies by platform. A web app cannot guarantee background JavaScript execution or an exact notification while an operating system has suspended the browser.
-
-## License
-
-MIT. See `LICENSE`.
+- `index.html`: toàn bộ giao diện, CSS và logic ứng dụng; mở trực tiếp được.
+- `sw.js`, `manifest.webmanifest`, `icons/`: hỗ trợ PWA khi chạy qua HTTPS/localhost.
+- `scripts/`: kiểm tra, máy chủ cục bộ và đóng gói tĩnh.
+- `tests/`: kiểm tra cấu trúc, cú pháp và tài nguyên dự án bằng Node.js built-in test runner.
