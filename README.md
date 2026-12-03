@@ -1,4 +1,4 @@
-# Pomodoro 1.2.0
+# Pomodoro Timer
 
 ## Phím tắt
 
