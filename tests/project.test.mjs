@@ -64,7 +64,7 @@ test('mode selection is wired to real UI clicks and focus view is minimal', () =
 
 test('service worker cache version is bumped for the fixed app shell', async () => {
   const sw = await readFile(path.join(root, 'sw.js'), 'utf8');
-  assert.match(sw, /pomodoro-shell-v4/);
+  assert.match(sw, /pomodoro-shell-v6/);
 });
 
 
@@ -102,4 +102,64 @@ test('screen wake lock can be enabled independently from a running timer', () =>
 test('Google Roboto typography is loaded with local font fallbacks', () => {
   assert.match(html, /fonts\.googleapis\.com\/css2\?family=Roboto/);
   assert.match(html, /--font:"Google Sans",Roboto,"Noto Sans",Arial,sans-serif/);
+});
+
+test('minimal interface removes helper annotations and orders controls left to right', () => {
+  const controls = html.match(/<div class="timer-controls">([\s\S]*?)<\/div>/)?.[1] ?? '';
+  const order = ['reset-button', 'start-button', 'skip-button'].map((id) => controls.indexOf(`id="${id}"`));
+  assert.ok(order.every((position) => position >= 0), 'all three timer controls must exist');
+  assert.ok(order[0] < order[1] && order[1] < order[2], 'expected Reset → Start/Pause/Resume → Skip');
+  for (const removed of ['status-label', 'keyboard-hint', 'privacy-note', 'app-footer', 'setting-hint', 'about-footer']) {
+    assert.doesNotMatch(html, new RegExp(removed), `${removed} should not be rendered`);
+  }
+  assert.match(html, /id="timer-label"/);
+  assert.match(html, /id="session-count"/);
+  assert.match(html, /id="focus-button"/);
+});
+
+
+test('elapsed sessions are completed before reset, skip, or explicit mode changes', () => {
+  const source = appSource();
+  assert.match(source, /function finalizeExpiredSession\(options = \{\}\)/);
+  assert.match(source, /if \(finalizeExpiredSession\(\)\) return;/);
+  assert.match(source, /finalizeExpiredSession\(\{autoStartNext:false\}\)/);
+  assert.match(source, /options\.autoStartNext!==false/);
+});
+
+test('page restored from back-forward cache revives timer and Wake Lock lifecycle', () => {
+  const source = appSource();
+  assert.match(source, /window\.addEventListener\('pageshow',\(\)=>\{destroyed=false;tick\(\);if\(needsWakeLock\(\)\)void requestWakeLock\(\);\}\)/);
+});
+
+test('Escape closes settings even when an input has focus; modal Tab navigation is trapped', () => {
+  const source = appSource();
+  assert.match(source, /if \(key==='escape' && settingsOpen\)/);
+  assert.match(source, /if \(settingsOpen && key==='tab'\)/);
+  assert.match(source, /const focusable=\$\$\('button:not\(\[disabled\]\),input:not\(\[disabled\]\),select:not\(\[disabled\]\)/);
+});
+
+test('Space key leaves native keyboard activation to focused buttons', () => {
+  const source = appSource();
+  assert.match(source, /target\.closest\('button,a,\[role="button"\]'\)/);
+  assert.match(source, /if \(key===' ' && isNativeButtonTarget\) return/);
+});
+
+test('timer snapshots reject impossible completed live state and cycle counters are integers', () => {
+  const source = appSource();
+  assert.match(source, /!\['idle','running','paused'\]\.includes\(candidate\.status\)/);
+  assert.match(source, /completedFocusCount:Math\.floor\(clamp\(candidate\.completedFocusCount/);
+});
+
+test('backup session validator rejects non-numeric and impossible durations', () => {
+  const source = appSource();
+  assert.match(source, /typeof value === 'number' && Number\.isFinite\(value\)/);
+  assert.match(source, /actualDuration > plannedDuration \+ 1000/);
+});
+
+test('package metadata and lockfile agree on 1.4.0', async () => {
+  const pkg = JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
+  const lock = JSON.parse(await readFile(path.join(root,'package-lock.json'),'utf8'));
+  assert.equal(pkg.version,'1.4.0');
+  assert.equal(lock.version,'1.4.0');
+  assert.equal(lock.packages[''].version,'1.4.0');
 });

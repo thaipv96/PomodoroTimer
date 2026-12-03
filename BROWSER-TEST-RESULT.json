@@ -1,243 +1,497 @@
 {
-  "passed": 26,
-  "total": 26,
+  "version": "1.4.0",
+  "passed": 98,
+  "total": 98,
   "results": [
     {
-      "test": "in-app browser selftest",
-      "passed": true,
-      "detail": "25/25"
-    },
-    {
-      "test": "click Short Break",
-      "passed": true,
-      "detail": "Nghỉ ngắn / 05:00"
-    },
-    {
-      "test": "click Long Break",
-      "passed": true,
-      "detail": "Nghỉ dài / 15:00"
-    },
-    {
-      "test": "click Focus mode",
+      "name": "Clean start defaults to Focus and Light",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Default typography is readable",
-      "passed": true,
-      "detail": "mode=14px, primary=15px"
-    },
-    {
-      "test": "Start button",
+      "name": "Click selects Nghỉ ngắn",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Pause button",
-      "passed": true,
-      "detail": "countdown 24:59"
-    },
-    {
-      "test": "Resume button",
+      "name": "Click selects Nghỉ dài",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Reset button",
+      "name": "Click selects Tập trung",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Skip button moves focus to short break",
+      "name": "Start click starts timer",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Skip from break returns to focus",
+      "name": "Pause click pauses timer",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Switching mode while running cancels old session and stops timer",
+      "name": "Resume click resumes timer",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Theme button",
-      "passed": true,
-      "detail": "theme toggle updates icon/state"
-    },
-    {
-      "test": "Settings button opens panel",
+      "name": "Reset click returns to idle",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Settings updates short break duration",
+      "name": "Cancelling Reset confirmation leaves active timer intact",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Language selector updates UI",
+      "name": "Cancelling Skip confirmation leaves active timer intact",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Keyboard shortcut 3 selects long break",
+      "name": "Confirmed Reset records an active session as cancelled",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Keyboard shortcut 1 selects focus",
+      "name": "Confirmed Skip records a session as skipped and selects Short Break",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Minimal focus view content",
-      "passed": true,
-      "detail": "focus=True; mode hidden=True; name=True; controls=True; progress=True; exit hidden=True"
-    },
-    {
-      "test": "Escape exits focus view",
+      "name": "Clicking inside settings panel does not close the dialog",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Export backup downloads JSON",
-      "passed": true,
-      "detail": "pomodoro-backup-2026-12-03.json"
-    },
-    {
-      "test": "Import backup restores validated settings",
+      "name": "Clicking settings backdrop closes the dialog",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Invalid backup is rejected without breaking the app",
+      "name": "Expired timer before reset is recorded as completed",
+      "passed": true,
+      "detail": "{\"state\": {\"mode\": \"shortBreak\", \"status\": \"idle\", \"remainingMs\": 300000, \"endTime\": null, \"completedFocusCount\": 1, \"sessionId\": null, \"startedAt\": null, \"plannedDurationMs\": 300000}, \"history\": [{\"id\": \"session-1796304694120-66kwob7p\", \"mode\": \"focus\", \"startTime\": 1796304694120, \"endTime\": 1796306194121, \"plannedDuration\": 1500000, \"actualDuration\": 1500000, \"status\": \"completed\"}]}"
+    },
+    {
+      "name": "Expired timer before skip is recorded as completed",
+      "passed": true,
+      "detail": "{\"state\": {\"mode\": \"shortBreak\", \"status\": \"idle\", \"remainingMs\": 300000, \"endTime\": null, \"completedFocusCount\": 1, \"sessionId\": null, \"startedAt\": null, \"plannedDurationMs\": 300000}, \"history\": [{\"id\": \"session-1796304694277-gbiig0ps\", \"mode\": \"focus\", \"startTime\": 1796304694277, \"endTime\": 1796306194278, \"plannedDuration\": 1500000, \"actualDuration\": 1500000, \"status\": \"completed\"}]}"
+    },
+    {
+      "name": "Expired timer before switch is recorded as completed",
+      "passed": true,
+      "detail": "{\"state\": {\"mode\": \"longBreak\", \"status\": \"idle\", \"remainingMs\": 900000, \"endTime\": null, \"completedFocusCount\": 1, \"sessionId\": null, \"startedAt\": null, \"plannedDurationMs\": 900000}, \"history\": [{\"id\": \"session-1796304694432-rxlo0fpy\", \"mode\": \"focus\", \"startTime\": 1796304694432, \"endTime\": 1796306194433, \"plannedDuration\": 1500000, \"actualDuration\": 1500000, \"status\": \"completed\"}]}"
+    },
+    {
+      "name": "pageshow revives timer loop after BFCache restore",
+      "passed": true,
+      "detail": "{\"mode\": \"shortBreak\", \"status\": \"idle\", \"remainingMs\": 300000, \"endTime\": null, \"completedFocusCount\": 1, \"sessionId\": null, \"startedAt\": null, \"plannedDurationMs\": 300000}"
+    },
+    {
+      "name": "Space on focused Start button performs native Start",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Clear history action",
+      "name": "Space on focused Reset button resets instead of invoking global Start",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "Restore defaults action",
+      "name": "Space on focused Skip button skips the session",
       "passed": true,
       "detail": ""
     },
     {
-      "test": "No uncaught JavaScript/console errors",
+      "name": "Escape closes settings while a number input has focus",
       "passed": true,
       "detail": ""
+    },
+    {
+      "name": "Closing settings restores focus to the Settings opener",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Language re-render keeps focus on the selected field",
+      "passed": true,
+      "detail": "{\"tag\": \"SELECT\", \"id\": \"\", \"setting\": \"language\"}"
+    },
+    {
+      "name": "Shift+Tab wraps from first modal control to last",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab wraps from last modal control to first",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Malformed backup does not overwrite existing state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Theme toggle reaches pure-black AMOLED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Sound choices persist independently",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Keep-screen-on toggle requests Wake Lock",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Both sound selectors expose exactly ten presets",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Focus preset gentle-chime is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 2, expected 2"
+    },
+    {
+      "name": "Focus preset digital-ping is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 2, expected 2"
+    },
+    {
+      "name": "Focus preset double-bell is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 2, expected 2"
+    },
+    {
+      "name": "Focus preset marimba is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Focus preset rising-chime is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Focus preset falling-chime is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Focus preset water-drop is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 2, expected 2"
+    },
+    {
+      "name": "Focus preset crystal is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Focus preset soft-pulse is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Focus preset calm-chord is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Break preset gentle-chime is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 2, expected 2"
+    },
+    {
+      "name": "Break preset digital-ping is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 2, expected 2"
+    },
+    {
+      "name": "Break preset double-bell is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 2, expected 2"
+    },
+    {
+      "name": "Break preset marimba is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Break preset rising-chime is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Break preset falling-chime is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Break preset water-drop is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 2, expected 2"
+    },
+    {
+      "name": "Break preset crystal is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Break preset soft-pulse is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Break preset calm-chord is selectable, saved and previewed",
+      "passed": true,
+      "detail": "audio notes: 3, expected 3"
+    },
+    {
+      "name": "Starting a new Focus session plays selected Focus sound",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Pause and Resume do not replay session-start sound",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Starting Short Break plays selected Break sound",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Starting Long Break uses the same selected Break sound",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Auto-started Short Break plays Break sound after Focus completes",
+      "passed": true,
+      "detail": "{\"state\": {\"mode\": \"shortBreak\", \"status\": \"running\", \"remainingMs\": 60000, \"endTime\": 1796304817903, \"completedFocusCount\": 1, \"sessionId\": \"session-1796304757903-v0x0vxqu\", \"startedAt\": 1796304757903, \"plannedDurationMs\": 60000}, \"notes\": 5, \"focusNotes\": 3}"
+    },
+    {
+      "name": "Disabling session-start sound silences new sessions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Export action downloads a schema-versioned JSON backup",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Valid backup imports timer, settings and session history",
+      "passed": true,
+      "detail": "{\"timer\": {\"mode\": \"shortBreak\", \"status\": \"idle\", \"remainingMs\": 360000, \"endTime\": null, \"completedFocusCount\": 2, \"sessionId\": null, \"startedAt\": null, \"plannedDurationMs\": 360000}, \"settings\": {\"focusDuration\": 30, \"shortBreakDuration\": 6, \"longBreakDuration\": 18, \"longBreakInterval\": 4, \"autoStartFocus\": false, \"autoStartBreak\": false, \"theme\": \"dark\", \"language\": \"en\", \"soundEnabled\": true, \"focusStartSound\": \"rising-chime\", \"breakStartSound\": \"gentle-chime\", \"keepScreenOn\": false, \"notificationEnabled\": false, \"confirmReset\": true, \"confirmSkip\": true}, \"sessions\": [{\"id\": \"imported-session-1\", \"mode\": \"focus\", \"startTime\": 1764720000000, \"endTime\": 1764721500000, \"plannedDuration\": 1500000, \"actualDuration\": 1500000, \"status\": \"completed\"}]}"
+    },
+    {
+      "name": "Cancelling backup import leaves the current settings untouched",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Clear-history action removes stored sessions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Restore defaults resets all preferences",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Focus-only mode hides secondary UI but retains clock, session, progress and 3 controls",
+      "passed": true,
+      "detail": "{\"focus\": true, \"topbar\": \"none\", \"insights\": \"none\", \"heading\": \"none\", \"footer\": \"none\", \"clock\": true, \"label\": true, \"progress\": true, \"controls\": [\"reset-button\", \"start-button\", \"skip-button\"]}"
+    },
+    {
+      "name": "Escape exits distraction-free mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Settings panel fits narrow 320px mobile viewport without horizontal overflow",
+      "passed": true,
+      "detail": "{\"width\": 320, \"scroll\": 320, \"panel\": 319, \"client\": 319}"
+    },
+    {
+      "name": "Wake Lock can be released when keep-screen-on is disabled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Visible page retains or reacquires Wake Lock",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Unsupported Wake Lock API leaves option safely disabled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Keyboard shortcut 2 selects Short Break",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Keyboard shortcut 3 selects Long Break",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Keyboard shortcut 1 selects Focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Keyboard shortcut t toggles theme",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Mode labels and action text update in English",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Global Space shortcut starts timer when page, not a button, has focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Blocked localStorage gracefully falls back to in-memory state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Timer derives remaining time from its absolute deadline",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Theme and running timer restore after app is reopened",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Focus duration clamps to its minimum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Focus duration clamps to its maximum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Short-break duration clamps to its maximum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Long-break duration clamps to its minimum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Long-break interval clamps to its maximum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Long-break interval clamps to its minimum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Changing duration settings does not shorten an active session",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Reset applies the new duration to the next session",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cycle step 1: first Focus completes into Short Break at 1/4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cycle step 2: Short Break returns to Focus at 2/4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cycle step 3: second Focus completes into Short Break at 2/4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cycle step 4: second Short Break returns to Focus at 3/4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cycle step 5: third Focus completes into Short Break at 3/4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cycle step 6: third Short Break returns to Focus at 4/4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cycle step 7: fourth Focus selects Long Break and displays 4/4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cycle step 8: Long Break returns to Focus and starts a new 1/4 cycle",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Auto-start-focus starts Focus after a completed break",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Granted notification permission produces one completion notification",
+      "passed": true,
+      "detail": "{\"notifications\": [{\"title\": \"Pomodoro\", \"options\": {\"body\": \"T\\u1eadp trung \\u2014 Ho\\u00e0n th\\u00e0nh\", \"icon\": \"https://pomodoro.test/icons/icon-192.svg\", \"tag\": \"pomodoro-session\"}}], \"permission\": \"granted\", \"settings\": {\"focusDuration\": 1, \"shortBreakDuration\": 5, \"longBreakDuration\": 15, \"longBreakInterval\": 4, \"autoStartFocus\": false, \"autoStartBreak\": false, \"theme\": \"light\", \"language\": \"vi\", \"soundEnabled\": true, \"focusStartSound\": \"rising-chime\", \"breakStartSound\": \"gentle-chime\", \"keepScreenOn\": false, \"notificationEnabled\": true, \"confirmReset\": true, \"confirmSkip\": true}, \"timer\": {\"mode\": \"shortBreak\", \"status\": \"idle\", \"remainingMs\": 300000, \"endTime\": null, \"completedFocusCount\": 1, \"sessionId\": null, \"startedAt\": null, \"plannedDurationMs\": 300000}}"
+    },
+    {
+      "name": "Denied notification permission safely resets the setting",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Built-in app self-tests all pass",
+      "passed": true,
+      "detail": "31/31: [\n  {\n    \"name\": \"initial UI renders\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"start starts timer\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"pause preserves remaining time\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"resume starts paused timer\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"reset returns timer to idle\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"short-break button click changes mode and duration\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"long-break button click changes mode and duration\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"manually selected long break does not falsely show 4/4\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"long-break progress displays a completed cycle\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"focus button click returns to focus mode\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"settings update and normalize\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"legacy system theme migrates to light\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"ten offline sound presets exist\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"language updates visible labels\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"expired timer creates completed session\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"completed break returns to focus\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"completed focus increments counter and selects long break\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"expired paused session completes before Reset\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"expired paused break completes before Skip\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"expired paused session completes before manual mode selection\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"skipped running focus is recorded but not counted as completed\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"skipping a break returns to focus without changing cycle count\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"switching mode records active session as cancelled\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"auto-start focus starts after a completed break\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"auto-start break starts after a completed focus cycle\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"running snapshot without deadline is recovered as paused\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"running snapshot without a session identity is recovered as idle\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"backup payload shape is valid\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"storage layer persists or safely falls back\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"settings panel opens and renders fields\",\n    \"passed\": true\n  },\n  {\n    \"name\": \"HTML controls remain interactive\",\n    \"passed\": true\n  }\n]"
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "passed": true,
+      "detail": "[]"
     }
-  ],
-  "js_errors": [],
-  "selftest": {
-    "passed": "25",
-    "total": "25",
-    "items": [
-      {
-        "name": "initial UI renders",
-        "passed": true
-      },
-      {
-        "name": "start starts timer",
-        "passed": true
-      },
-      {
-        "name": "pause preserves remaining time",
-        "passed": true
-      },
-      {
-        "name": "resume starts paused timer",
-        "passed": true
-      },
-      {
-        "name": "reset returns timer to idle",
-        "passed": true
-      },
-      {
-        "name": "short-break button click changes mode and duration",
-        "passed": true
-      },
-      {
-        "name": "long-break button click changes mode and duration",
-        "passed": true
-      },
-      {
-        "name": "manually selected long break does not falsely show 4/4",
-        "passed": true
-      },
-      {
-        "name": "long-break progress displays a completed cycle",
-        "passed": true
-      },
-      {
-        "name": "focus button click returns to focus mode",
-        "passed": true
-      },
-      {
-        "name": "settings update and normalize",
-        "passed": true
-      },
-      {
-        "name": "language updates visible labels",
-        "passed": true
-      },
-      {
-        "name": "expired timer creates completed session",
-        "passed": true
-      },
-      {
-        "name": "completed break returns to focus",
-        "passed": true
-      },
-      {
-        "name": "completed focus increments counter and selects long break",
-        "passed": true
-      },
-      {
-        "name": "skipped running focus is recorded but not counted as completed",
-        "passed": true
-      },
-      {
-        "name": "skipping a break returns to focus without changing cycle count",
-        "passed": true
-      },
-      {
-        "name": "switching mode records active session as cancelled",
-        "passed": true
-      },
-      {
-        "name": "auto-start focus starts after a completed break",
-        "passed": true
-      },
-      {
-        "name": "auto-start break starts after a completed focus cycle",
-        "passed": true
-      },
-      {
-        "name": "invalid running snapshot is recovered as paused",
-        "passed": true
-      },
-      {
-        "name": "backup payload shape is valid",
-        "passed": true
-      },
-      {
-        "name": "storage layer persists or safely falls back",
-        "passed": true
-      },
-      {
-        "name": "settings panel opens and renders fields",
-        "passed": true
-      },
-      {
-        "name": "HTML controls remain interactive",
-        "passed": true
-      }
-    ]
-  }
+  ]
 }

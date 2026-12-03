@@ -1,4 +1,4 @@
-# Pomodoro 1.3.0
+# Pomodoro 1.4.0
 
 Ứng dụng Pomodoro tối giản, ưu tiên chạy ổn định và không phụ thuộc thư viện ngoài.
 
@@ -35,16 +35,16 @@ Bản triển khai nằm trong `dist/`. `npm ci` không tải thư viện ngoài
 
 - Phiên tập trung, nghỉ ngắn và nghỉ dài; tự động chuyển phiên tùy chọn.
 - Đồng hồ dựa trên mốc thời gian tuyệt đối, không bị lệch theo số lần gọi `setInterval`.
-- Bắt đầu, tạm dừng, tiếp tục, đặt lại, bỏ qua và chuyển chế độ bằng nút hoặc phím tắt.
+- Bắt đầu, tạm dừng, tiếp tục, đặt lại, bỏ qua và chuyển chế độ bằng nút hoặc phím tắt. Space chỉ là phím tắt toàn cục khi focus không nằm trên nút/liên kết; phím Space trên nút kích hoạt đúng nút đang focus.
 - Chế độ tập trung toàn màn hình chỉ giữ đồng hồ, tên phiên, nút điều khiển và tiến trình chu kỳ; nhấn Esc để thoát.
-- Cỡ chữ giao diện mặc định được tăng lên để dễ đọc hơn; tiến trình hiển thị đúng cả khi nghỉ dài (ví dụ 4/4).
+- Cỡ chữ giao diện mặc định dễ đọc; giao diện đã loại bỏ chú thích/phụ đề không cần thiết. Các nút điều khiển có thứ tự trái sang phải: Đặt lại → Bắt đầu/Tạm dừng/Tiếp tục → Bỏ qua; tiến trình hiển thị đúng cả khi nghỉ dài (ví dụ 4/4).
 - Hai chủ đề Sáng và Tối AMOLED (nền đen tuyệt đối), mặc định Sáng; không có chế độ theo hệ thống.
 - Font Roboto theo phong cách giao diện Google (Google Sans/Roboto nếu hệ thống đã cài); tải Roboto từ Google Fonts khi có mạng và tự dùng font hệ thống khi ngoại tuyến.
 - Thống kê trong ngày, lịch sử phiên; tự nhập lịch sử từ phiên bản React cũ khi chạy qua HTTPS/localhost và trình duyệt hỗ trợ liệt kê IndexedDB.
 - Xuất/nhập dữ liệu JSON; dữ liệu được kiểm tra và chuẩn hóa trước khi khôi phục.
 - 10 âm báo Web Audio tự tạo, hoạt động ngoại tuyến; chọn riêng âm khi bắt đầu phiên Tập trung và khi bắt đầu phiên Nghỉ (dùng chung cho nghỉ ngắn/nghỉ dài), có nút nghe thử. Không phát âm lại khi tiếp tục phiên đang tạm dừng.
 - Tùy chọn Giữ màn hình luôn bật qua Screen Wake Lock API; có hiệu lực khi ứng dụng đang mở và trình duyệt hỗ trợ. Trong lúc timer chạy, ứng dụng vẫn giữ màn hình sáng như các phiên bản trước.
-- PWA/offline cache khi được lưu trữ qua HTTPS hoặc localhost.
+- PWA/offline cache khi được lưu trữ qua HTTPS hoặc localhost; vòng đời Back/Forward Cache được phục hồi để timer tiếp tục cập nhật khi quay lại trang.
 
 ## Phím tắt
 
@@ -62,7 +62,15 @@ Phím tắt tự động bỏ qua khi con trỏ đang ở ô nhập liệu.
 
 ## Kiểm tra trên trình duyệt
 
-Mở `index.html?selftest=1` để chạy bộ smoke test trong trình duyệt. Kết quả hiện ở cuối trang dưới dạng JSON và có số test đạt/tổng số test.
+Mở `index.html?selftest=1` để chạy bộ tự kiểm tra tích hợp (31 kiểm tra) trong trình duyệt. Kết quả hiện ở cuối trang dưới dạng JSON.
+
+Bộ kiểm thử trình duyệt tự động mở rộng có thể chạy bằng:
+
+```bash
+python tests/browser-regression.py
+```
+
+Bộ này yêu cầu Python Playwright và Chromium tại `/usr/bin/chromium`; nó kiểm thử các thao tác giao diện, bộ đếm giờ, chu kỳ, âm thanh, thông báo, Wake Lock, sao lưu/khôi phục và giao diện di động. Bộ kiểm thử này là tùy chọn, không phải dependency để chạy ứng dụng.
 
 ## Dữ liệu và quyền riêng tư
 
